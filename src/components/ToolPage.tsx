@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL, TOOLS_PATH, mainUrl, toolsUrl } from "@/lib/site";
 import { TOOLS, type Tool } from "@/lib/tools";
+import { btnOnPlum } from "@/lib/ui";
 
 export type Faq = { q: string; a: string };
 
@@ -93,9 +94,10 @@ export function ToolPage({ tool, lead, faq, article, children, showCta = true, f
                 <li key={t.slug}>
                   <Link
                     href={`/${t.slug}`}
-                    className="flex min-h-14 items-center rounded-xl border border-line bg-paper px-4 py-3 font-medium text-pink-deep underline hover:border-ink"
+                    className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-line bg-paper px-4 py-3 font-bold text-ink hover:border-plum"
                   >
                     {t.name}
+                    <span aria-hidden="true">→</span>
                   </Link>
                 </li>
               ))}
@@ -127,18 +129,15 @@ export function ToolPage({ tool, lead, faq, article, children, showCta = true, f
         <div className="shell pb-16 sm:pb-20">
           <section
             aria-labelledby="destek"
-            className="flex flex-col gap-6 rounded-2xl bg-pink-pale p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between"
+            className="flex flex-col gap-6 rounded-[24px] bg-plum p-6 text-on-plum sm:p-8 lg:flex-row lg:items-center lg:justify-between"
           >
             <div className="max-w-2xl">
               <h2 id="destek" className="text-2xl font-bold">YKS hazırlığında yalnız değilsin</h2>
-              <p className="mt-2 text-ink">
-                Hocam&apos;da YKS&apos;de derece yapmış, kimliği doğrulanmış hocalarla birebir online ders yapabilirsin.
+              <p className="mt-2 text-on-plum-mid">
+                Hocam&apos;daki her hoca YKS&apos;de ilk 20.000&apos;e girmiş; onlarla birebir online ders yapabilirsin.
               </p>
             </div>
-            <a
-              href={mainUrl("/", tool.slug)}
-              className="inline-flex min-h-11 shrink-0 items-center self-start rounded-lg bg-pink-deep px-5 py-2 font-bold text-white hover:bg-ink lg:self-auto"
-            >
+            <a href={mainUrl("/", tool.slug)} className={`shrink-0 self-start lg:self-auto ${btnOnPlum}`}>
               YKS özel ders hocalarını gör
             </a>
           </section>
